@@ -26,7 +26,7 @@ classifiers = [
 [dependency-groups]
 dev = [
     "pytest>=9.2.0",
-    "bdffont>=0.0.42",
+    "bdffont>=0.0.43",
     "freetype-py>=2.5.1",
 ]
 
