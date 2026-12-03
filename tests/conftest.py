@@ -63,7 +63,7 @@ def assets_dir(project_root_dir: Path) -> Path:
         ('spleen', 'spleen-12x24.pcf'),
         ('spleen', 'spleen-16x32.pcf'),
         ('spleen', 'spleen-32x64.pcf'),
-        ('unifont', 'unifont-18.0.01.pcf'),
+        ('unifont', 'unifont-18.0.02.pcf'),
     ],
     ids=repr,
 )
