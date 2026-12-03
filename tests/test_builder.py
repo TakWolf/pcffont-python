@@ -12,7 +12,7 @@ from pcffont import PcfFont, PcfFontBuilder, PcfGlyph
     [
         ('demo', 'demo'),
         ('demo', 'demo-2'),
-        ('unifont', 'unifont-18.0.01'),
+        ('unifont', 'unifont-18.0.02'),
     ],
 )
 def test_builder(assets_dir: Path, font_dir: str, font_file_name: str) -> None:
