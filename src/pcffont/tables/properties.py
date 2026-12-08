@@ -157,8 +157,8 @@ class PcfProperties(UserDict[str, str | int], PcfTable):
             key = key.upper()
         return super().__getitem__(key)
 
-    def __setitem__(self, key: Any, value: Any) -> None:
-        if value is None:
+    def __setitem__(self, key: Any, item: Any) -> None:
+        if item is None:
             self.pop(key, None)
             return
 
@@ -171,16 +171,16 @@ class PcfProperties(UserDict[str, str | int], PcfTable):
         key = key.upper()
 
         if key in _STR_VALUE_KEYS:
-            if not isinstance(value, str):
+            if not isinstance(item, str):
                 raise TypeError(f"value of {key!r} must be 'str'")
         elif key in _INT_VALUE_KEYS:
-            if not isinstance(value, int):
+            if not isinstance(item, int):
                 raise TypeError(f"value of {key!r} must be 'int'")
         else:
-            if not isinstance(value, str) and not isinstance(value, int):
+            if not isinstance(item, str) and not isinstance(item, int):
                 raise TypeError("value must be 'str' or 'int'")
 
-        super().__setitem__(key, value)
+        super().__setitem__(key, item)
 
     def __delitem__(self, key: Any) -> None:
         if isinstance(key, str):

@@ -68,24 +68,24 @@ class PcfBdfEncodings(UserDict[int, int], PcfTable):
         self.table_format = table_format
         self.default_char = default_char
 
-    def __setitem__(self, encoding: Any, glyph_index: Any) -> None:
-        if glyph_index is None or glyph_index == PcfBdfEncodings.NO_GLYPH_INDEX:
-            self.pop(encoding, None)
+    def __setitem__(self, key: Any, item: Any) -> None:
+        if item is None or item == PcfBdfEncodings.NO_GLYPH_INDEX:
+            self.pop(key, None)
             return
 
-        if not isinstance(encoding, int):
+        if not isinstance(key, int):
             raise TypeError(f"key must be 'int'")
 
-        if encoding < 0 or encoding > _UINT16_MAX_VALUE:
+        if key < 0 or key > _UINT16_MAX_VALUE:
             raise ValueError(f'encoding must between [0, {_UINT16_MAX_VALUE}]')
 
-        if not isinstance(glyph_index, int):
+        if not isinstance(item, int):
             raise TypeError(f"value must be 'int'")
 
-        if glyph_index < 0 or glyph_index > _UINT16_MAX_VALUE:
+        if item < 0 or item > _UINT16_MAX_VALUE:
             raise ValueError(f'glyph index must between [0, {_UINT16_MAX_VALUE}]')
 
-        super().__setitem__(encoding, glyph_index)
+        super().__setitem__(key, item)
 
     def __repr__(self) -> str:
         return object.__repr__(self)
