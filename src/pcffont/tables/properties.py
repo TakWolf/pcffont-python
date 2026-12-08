@@ -152,16 +152,12 @@ class PcfProperties(UserDict[str, str | int], PcfTable):
         super().__init__(properties)
         self.table_format = table_format
 
-    def __getitem__(self, key: Any) -> str | int:
+    def __getitem__(self, key: object) -> str | int:
         if isinstance(key, str):
             key = key.upper()
         return super().__getitem__(key)
 
-    def __setitem__(self, key: Any, item: Any) -> None:
-        if item is None:
-            self.pop(key, None)
-            return
-
+    def __setitem__(self, key: object, item: object) -> None:
         if not isinstance(key, str):
             raise TypeError("key must be 'str'")
 
@@ -169,6 +165,10 @@ class PcfProperties(UserDict[str, str | int], PcfTable):
             raise ValueError('key contain illegal characters')
 
         key = key.upper()
+
+        if item is None:
+            self.pop(key, None)
+            return
 
         if key in _STR_VALUE_KEYS:
             if not isinstance(item, str):
@@ -182,12 +182,12 @@ class PcfProperties(UserDict[str, str | int], PcfTable):
 
         super().__setitem__(key, item)
 
-    def __delitem__(self, key: Any) -> None:
+    def __delitem__(self, key: object) -> None:
         if isinstance(key, str):
             key = key.upper()
         super().__delitem__(key)
 
-    def __contains__(self, key: Any) -> bool:
+    def __contains__(self, key: object) -> bool:
         if isinstance(key, str):
             key = key.upper()
         return super().__contains__(key)

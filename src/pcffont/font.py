@@ -59,13 +59,13 @@ class PcfFont(UserDict[PcfTableType, PcfTable]):
         self.glyph_names = glyph_names
         self.bdf_accelerators = bdf_accelerators
 
-    def __setitem__(self, key: Any, item: Any) -> None:
+    def __setitem__(self, key: object, item: object) -> None:
+        if not isinstance(key, PcfTableType):
+            raise TypeError(f"key must be 'PcfTableType'")
+
         if item is None:
             self.pop(key, None)
             return
-
-        if not isinstance(key, PcfTableType):
-            raise TypeError(f"key must be 'PcfTableType'")
 
         if not isinstance(item, TABLE_TYPE_REGISTRY[key]):
             raise TypeError(f"expected type '{TABLE_TYPE_REGISTRY[key].__name__}', got '{type(item).__name__}' instead")
