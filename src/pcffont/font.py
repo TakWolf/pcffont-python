@@ -108,7 +108,7 @@ class PcfFont(UserDict[PcfTableType, PcfTable]):
 
     @property
     def properties(self) -> PcfProperties | None:
-        return cast(PcfProperties | None, self.get(PcfTableType.PROPERTIES, None))
+        return cast(PcfProperties | None, self.get(PcfTableType.PROPERTIES))
 
     @properties.setter
     def properties(self, table: PcfProperties | None) -> None:
@@ -116,7 +116,7 @@ class PcfFont(UserDict[PcfTableType, PcfTable]):
 
     @property
     def accelerators(self) -> PcfAccelerators | None:
-        return cast(PcfAccelerators | None, self.get(PcfTableType.ACCELERATORS, None))
+        return cast(PcfAccelerators | None, self.get(PcfTableType.ACCELERATORS))
 
     @accelerators.setter
     def accelerators(self, table: PcfAccelerators | None) -> None:
@@ -124,7 +124,7 @@ class PcfFont(UserDict[PcfTableType, PcfTable]):
 
     @property
     def metrics(self) -> PcfMetrics | None:
-        return cast(PcfMetrics | None, self.get(PcfTableType.METRICS, None))
+        return cast(PcfMetrics | None, self.get(PcfTableType.METRICS))
 
     @metrics.setter
     def metrics(self, table: PcfMetrics | None) -> None:
@@ -132,7 +132,7 @@ class PcfFont(UserDict[PcfTableType, PcfTable]):
 
     @property
     def bitmaps(self) -> PcfBitmaps | None:
-        return cast(PcfBitmaps | None, self.get(PcfTableType.BITMAPS, None))
+        return cast(PcfBitmaps | None, self.get(PcfTableType.BITMAPS))
 
     @bitmaps.setter
     def bitmaps(self, table: PcfBitmaps | None) -> None:
@@ -140,7 +140,7 @@ class PcfFont(UserDict[PcfTableType, PcfTable]):
 
     @property
     def ink_metrics(self) -> PcfMetrics | None:
-        return cast(PcfMetrics | None, self.get(PcfTableType.INK_METRICS, None))
+        return cast(PcfMetrics | None, self.get(PcfTableType.INK_METRICS))
 
     @ink_metrics.setter
     def ink_metrics(self, table: PcfMetrics | None) -> None:
@@ -148,7 +148,7 @@ class PcfFont(UserDict[PcfTableType, PcfTable]):
 
     @property
     def bdf_encodings(self) -> PcfBdfEncodings | None:
-        return cast(PcfBdfEncodings | None, self.get(PcfTableType.BDF_ENCODINGS, None))
+        return cast(PcfBdfEncodings | None, self.get(PcfTableType.BDF_ENCODINGS))
 
     @bdf_encodings.setter
     def bdf_encodings(self, table: PcfBdfEncodings | None) -> None:
@@ -156,7 +156,7 @@ class PcfFont(UserDict[PcfTableType, PcfTable]):
 
     @property
     def scalable_widths(self) -> PcfScalableWidths | None:
-        return cast(PcfScalableWidths | None, self.get(PcfTableType.SCALABLE_WIDTHS, None))
+        return cast(PcfScalableWidths | None, self.get(PcfTableType.SCALABLE_WIDTHS))
 
     @scalable_widths.setter
     def scalable_widths(self, table: PcfScalableWidths | None) -> None:
@@ -164,7 +164,7 @@ class PcfFont(UserDict[PcfTableType, PcfTable]):
 
     @property
     def glyph_names(self) -> PcfGlyphNames | None:
-        return cast(PcfGlyphNames | None, self.get(PcfTableType.GLYPH_NAMES, None))
+        return cast(PcfGlyphNames | None, self.get(PcfTableType.GLYPH_NAMES))
 
     @glyph_names.setter
     def glyph_names(self, table: PcfGlyphNames | None) -> None:
@@ -172,7 +172,7 @@ class PcfFont(UserDict[PcfTableType, PcfTable]):
 
     @property
     def bdf_accelerators(self) -> PcfAccelerators | None:
-        return cast(PcfAccelerators | None, self.get(PcfTableType.BDF_ACCELERATORS, None))
+        return cast(PcfAccelerators | None, self.get(PcfTableType.BDF_ACCELERATORS))
 
     @bdf_accelerators.setter
     def bdf_accelerators(self, table: PcfAccelerators | None) -> None:
