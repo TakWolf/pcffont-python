@@ -16,7 +16,7 @@ def test_copy() -> None:
     assert metrics_1 == metrics_2
     assert metrics_1 is not metrics_2
 
-    for metric_1, metric_2 in zip(metrics_1, metrics_2):
+    for metric_1, metric_2 in zip(metrics_1, metrics_2, strict=True):
         assert metric_1 is metric_2
 
 
@@ -33,7 +33,7 @@ def test_deepcopy() -> None:
     assert metrics_1 == metrics_2
     assert metrics_1 is not metrics_2
 
-    for metric_1, metric_2 in zip(metrics_1, metrics_2):
+    for metric_1, metric_2 in zip(metrics_1, metrics_2, strict=True):
         assert metric_1 is not metric_2
 
 

@@ -113,7 +113,7 @@ class PcfFontBuilder:
                 glyph_index_to_encodings[glyph_index] = encodings
             encodings.add(encoding)
 
-        for glyph_index, (glyph_name, scalable_width, metric, bitmap) in enumerate(zip(font.glyph_names, font.scalable_widths, font.metrics, font.bitmaps)):
+        for glyph_index, (glyph_name, scalable_width, metric, bitmap) in enumerate(zip(font.glyph_names, font.scalable_widths, font.metrics, font.bitmaps, strict=True)):
             builder.glyphs.append(PcfGlyph(
                 name=glyph_name,
                 encodings=glyph_index_to_encodings[glyph_index] if glyph_index in glyph_index_to_encodings else set(),

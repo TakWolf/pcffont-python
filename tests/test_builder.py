@@ -72,7 +72,7 @@ def test_deepcopy(assets_dir: Path) -> None:
     assert builder_1.properties is not builder_2.properties
     assert builder_1.glyphs is not builder_2.glyphs
 
-    for glyph_1, glyph_2 in zip(builder_1.glyphs, builder_2.glyphs):
+    for glyph_1, glyph_2 in zip(builder_1.glyphs, builder_2.glyphs, strict=True):
         assert glyph_1 is not glyph_2
 
 

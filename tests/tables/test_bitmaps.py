@@ -16,7 +16,7 @@ def test_copy() -> None:
     assert bitmaps_1 == bitmaps_2
     assert bitmaps_1 is not bitmaps_2
 
-    for bitmap_1, bitmap_2 in zip(bitmaps_1, bitmaps_2):
+    for bitmap_1, bitmap_2 in zip(bitmaps_1, bitmaps_2, strict=True):
         assert bitmap_1 is bitmap_2
 
 
@@ -33,9 +33,9 @@ def test_deepcopy() -> None:
     assert bitmaps_1 == bitmaps_2
     assert bitmaps_1 is not bitmaps_2
 
-    for bitmap_1, bitmap_2 in zip(bitmaps_1, bitmaps_2):
+    for bitmap_1, bitmap_2 in zip(bitmaps_1, bitmaps_2, strict=True):
         assert bitmap_1 is not bitmap_2
-        for bitmap_row_1, bitmap_row_2 in zip(bitmap_1, bitmap_2):
+        for bitmap_row_1, bitmap_row_2 in zip(bitmap_1, bitmap_2, strict=True):
             assert bitmap_row_1 is not bitmap_row_2
 
 

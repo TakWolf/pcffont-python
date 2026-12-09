@@ -37,7 +37,7 @@ class PcfBitmaps(UserList[list[list[int]]], PcfTable):
         bitmaps_start = stream.tell()
 
         bitmaps = PcfBitmaps(table_format=table_format)
-        for bitmap_offset, metric in zip(bitmap_offsets, font.metrics):
+        for bitmap_offset, metric in zip(bitmap_offsets, font.metrics, strict=True):
             bitmap_row_size = (metric.width + table_format.glyph_pad * 8 - 1) // (table_format.glyph_pad * 8) * table_format.glyph_pad
 
             stream.seek(bitmaps_start + bitmap_offset)
@@ -95,7 +95,7 @@ class PcfBitmaps(UserList[list[list[int]]], PcfTable):
         bitmap_offsets = []
         bitmaps_size_configs = [0, 0, 0, 0]
         stream.seek(bitmaps_start)
-        for bitmap, metric in zip(self, font.metrics):
+        for bitmap, metric in zip(self, font.metrics, strict=True):
             for glyph_pad_index, glyph_pad in enumerate(GLYPH_PAD_OPTIONS):
                 bitmaps_size_configs[glyph_pad_index] += (metric.width + glyph_pad * 8 - 1) // (glyph_pad * 8) * glyph_pad * metric.height
 

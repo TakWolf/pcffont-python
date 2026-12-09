@@ -402,7 +402,7 @@ class PcfProperties(UserDict[str, str | int], PcfTable):
             raise PcfXlfdError(f'must contain {len(_XLFD_KEY_ORDER)} XLFD fields')
 
         parts = self.font.removeprefix('-').split('-')
-        for key, part in zip(_XLFD_KEY_ORDER, parts):
+        for key, part in zip(_XLFD_KEY_ORDER, parts, strict=True):
             if not part:
                 value = None
             else:
