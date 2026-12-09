@@ -8,66 +8,14 @@ from bdffont import BdfFont
 from pcffont import PcfFont, PcfFontBuilder, PcfGlyph, GlyphPad, ScanUnit, GLYPH_PAD_OPTIONS, SCAN_UNIT_OPTIONS
 
 
-@pytest.fixture(scope='module')
-def demo_bdf(assets_dir: Path) -> BdfFont:
-    return BdfFont.load(assets_dir.joinpath('demo', 'demo.bdf'))
-
-
-@pytest.fixture(scope='module')
-def demo_pcf(assets_dir: Path) -> PcfFont:
-    return PcfFont.load(assets_dir.joinpath('demo', 'demo.pcf'))
-
-
-@pytest.mark.parametrize(
-    'font_file_name',
-    [
-        'demo-lsbyte-lsbit-p1-u1.pcf',
-        'demo-lsbyte-lsbit-p1-u2.pcf',
-        'demo-lsbyte-lsbit-p1-u4.pcf',
-        'demo-lsbyte-lsbit-p2-u1.pcf',
-        'demo-lsbyte-lsbit-p2-u2.pcf',
-        'demo-lsbyte-lsbit-p2-u4.pcf',
-        'demo-lsbyte-lsbit-p4-u1.pcf',
-        'demo-lsbyte-lsbit-p4-u2.pcf',
-        'demo-lsbyte-lsbit-p4-u4.pcf',
-        'demo-lsbyte-msbit-p1-u1.pcf',
-        'demo-lsbyte-msbit-p1-u2.pcf',
-        'demo-lsbyte-msbit-p1-u4.pcf',
-        'demo-lsbyte-msbit-p2-u1.pcf',
-        'demo-lsbyte-msbit-p2-u2.pcf',
-        'demo-lsbyte-msbit-p2-u4.pcf',
-        'demo-lsbyte-msbit-p4-u1.pcf',
-        'demo-lsbyte-msbit-p4-u2.pcf',
-        'demo-lsbyte-msbit-p4-u4.pcf',
-        'demo-msbyte-lsbit-p1-u1.pcf',
-        'demo-msbyte-lsbit-p1-u2.pcf',
-        'demo-msbyte-lsbit-p1-u4.pcf',
-        'demo-msbyte-lsbit-p2-u1.pcf',
-        'demo-msbyte-lsbit-p2-u2.pcf',
-        'demo-msbyte-lsbit-p2-u4.pcf',
-        'demo-msbyte-lsbit-p4-u1.pcf',
-        'demo-msbyte-lsbit-p4-u2.pcf',
-        'demo-msbyte-lsbit-p4-u4.pcf',
-        'demo-msbyte-msbit-p1-u1.pcf',
-        'demo-msbyte-msbit-p1-u2.pcf',
-        'demo-msbyte-msbit-p1-u4.pcf',
-        'demo-msbyte-msbit-p2-u1.pcf',
-        'demo-msbyte-msbit-p2-u2.pcf',
-        'demo-msbyte-msbit-p2-u4.pcf',
-        'demo-msbyte-msbit-p4-u1.pcf',
-        'demo-msbyte-msbit-p4-u2.pcf',
-        'demo-msbyte-msbit-p4-u4.pcf',
-    ],
-)
 def test_demo(
         demo_bdf: BdfFont,
         demo_pcf: PcfFont,
-        assets_dir: Path,
-        font_file_name: str,
+        demo_pcf_variant: PcfFont,
 ) -> None:
     bdf_font = demo_bdf
     pcf_font_0 = demo_pcf
-    pcf_font_x = PcfFont.load(assets_dir.joinpath('demo', font_file_name))
+    pcf_font_x = demo_pcf_variant
 
     for glyph_index, glyph in enumerate(bdf_font.glyphs):
         glyph_name_0 = pcf_font_0.glyph_names[glyph_index]
