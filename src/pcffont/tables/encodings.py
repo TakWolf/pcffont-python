@@ -70,7 +70,7 @@ class PcfBdfEncodings(UserDict[int, int], PcfTable):
 
     def __setitem__(self, key: object, item: object) -> None:
         if not isinstance(key, int):
-            raise TypeError(f"key must be 'int'")
+            raise TypeError("key must be 'int'")
 
         if key < 0 or key > _UINT16_MAX_VALUE:
             raise ValueError(f'encoding must between [0, {_UINT16_MAX_VALUE}]')
@@ -80,7 +80,7 @@ class PcfBdfEncodings(UserDict[int, int], PcfTable):
             return
 
         if not isinstance(item, int):
-            raise TypeError(f"value must be 'int'")
+            raise TypeError("value must be 'int'")
 
         if item < 0 or item > _UINT16_MAX_VALUE:
             raise ValueError(f'glyph index must between [0, {_UINT16_MAX_VALUE}]')

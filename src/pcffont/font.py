@@ -61,7 +61,7 @@ class PcfFont(UserDict[PcfTableType, PcfTable]):
 
     def __setitem__(self, key: object, item: object) -> None:
         if not isinstance(key, PcfTableType):
-            raise TypeError(f"key must be 'PcfTableType'")
+            raise TypeError("key must be 'PcfTableType'")
 
         if item is None:
             self.pop(key, None)
