@@ -3,7 +3,7 @@ from __future__ import annotations
 from collections import UserList
 from collections.abc import Iterable
 from copy import copy, deepcopy
-from typing import Any, TYPE_CHECKING
+from typing import Any, Self, cast, TYPE_CHECKING
 
 from pcffont.format import PcfTableFormat
 from pcffont.header import PcfHeader
@@ -16,8 +16,8 @@ if TYPE_CHECKING:
 
 
 class PcfMetrics(UserList[PcfMetric], PcfTable):
-    @staticmethod
-    def parse(stream: Stream, header: PcfHeader, font: PcfFont) -> PcfMetrics:
+    @classmethod
+    def parse(cls, stream: Stream, header: PcfHeader, font: PcfFont) -> Self:
         table_format = header.read_and_check_table_format(stream)
 
         if table_format.compressed_metrics:
@@ -25,7 +25,7 @@ class PcfMetrics(UserList[PcfMetric], PcfTable):
         else:
             glyph_count = stream.read_uint32(table_format.ms_byte_first)
 
-        metrics = PcfMetrics(table_format=table_format)
+        metrics = cls(table_format=table_format)
         for _ in range(glyph_count):
             metric = PcfMetric.parse(stream, table_format.ms_byte_first, table_format.compressed_metrics)
             metrics.append(metric)
@@ -44,11 +44,14 @@ class PcfMetrics(UserList[PcfMetric], PcfTable):
     def __repr__(self) -> str:
         return object.__repr__(self)
 
-    def __copy__(self) -> PcfMetrics:
-        return PcfMetrics(self.data, self.table_format)
+    def __copy__(self) -> Self:
+        return cast(type[Self], type(self))(
+            self.data,
+            self.table_format,
+        )
 
-    def __deepcopy__(self, memo: dict[int, Any]) -> PcfMetrics:
-        return PcfMetrics(
+    def __deepcopy__(self, memo: dict[int, Any]) -> Self:
+        return cast(type[Self], type(self))(
             (metric.deepcopy() for metric in self),
             self.table_format,
         )
@@ -75,8 +78,8 @@ class PcfMetrics(UserList[PcfMetric], PcfTable):
         table_size = stream.tell() - table_offset
         return table_size
 
-    def copy(self) -> PcfMetrics:
+    def copy(self) -> Self:
         return copy(self)
 
-    def deepcopy(self) -> PcfMetrics:
+    def deepcopy(self) -> Self:
         return deepcopy(self)

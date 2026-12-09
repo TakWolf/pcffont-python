@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from copy import copy, deepcopy
 from io import SEEK_CUR
-from typing import Any, TYPE_CHECKING
+from typing import Any, Self, cast, TYPE_CHECKING
 
 from pcffont.format import PcfTableFormat
 from pcffont.header import PcfHeader
@@ -15,8 +15,8 @@ if TYPE_CHECKING:
 
 
 class PcfAccelerators(PcfTable):
-    @staticmethod
-    def parse(stream: Stream, header: PcfHeader, font: PcfFont) -> PcfAccelerators:
+    @classmethod
+    def parse(cls, stream: Stream, header: PcfHeader, font: PcfFont) -> Self:
         table_format = header.read_and_check_table_format(stream)
 
         no_overlap = stream.read_bool()
@@ -41,7 +41,7 @@ class PcfAccelerators(PcfTable):
             ink_min_bounds = None
             ink_max_bounds = None
 
-        return PcfAccelerators(
+        return cls(
             table_format,
             no_overlap,
             constant_metrics,
@@ -109,8 +109,8 @@ class PcfAccelerators(PcfTable):
         self.ink_min_bounds = ink_min_bounds
         self.ink_max_bounds = ink_max_bounds
 
-    def __copy__(self) -> PcfAccelerators:
-        return PcfAccelerators(
+    def __copy__(self) -> Self:
+        return cast(type[Self], type(self))(
             self.table_format,
             self.no_overlap,
             self.constant_metrics,
@@ -128,8 +128,8 @@ class PcfAccelerators(PcfTable):
             self.ink_max_bounds,
         )
 
-    def __deepcopy__(self, memo: dict[int, Any]) -> PcfAccelerators:
-        return PcfAccelerators(
+    def __deepcopy__(self, memo: dict[int, Any]) -> Self:
+        return cast(type[Self], type(self))(
             self.table_format,
             self.no_overlap,
             self.constant_metrics,
@@ -221,8 +221,8 @@ class PcfAccelerators(PcfTable):
 
         return 100
 
-    def copy(self) -> PcfAccelerators:
+    def copy(self) -> Self:
         return copy(self)
 
-    def deepcopy(self) -> PcfAccelerators:
+    def deepcopy(self) -> Self:
         return deepcopy(self)

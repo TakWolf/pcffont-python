@@ -5,7 +5,7 @@ from collections import UserDict
 from collections.abc import Mapping
 from copy import copy, deepcopy
 from io import SEEK_CUR
-from typing import Any, TYPE_CHECKING
+from typing import Any, Self, cast, TYPE_CHECKING
 
 from pcffont.error import PcfXlfdError
 from pcffont.format import PcfTableFormat
@@ -108,8 +108,8 @@ def _check_xlfd_str_value(key: str, value: str) -> None:
 
 
 class PcfProperties(UserDict[str, str | int], PcfTable):
-    @staticmethod
-    def parse(stream: Stream, header: PcfHeader, font: PcfFont) -> PcfProperties:
+    @classmethod
+    def parse(cls, stream: Stream, header: PcfHeader, font: PcfFont) -> Self:
         table_format = header.read_and_check_table_format(stream)
 
         prop_count = stream.read_uint32(table_format.ms_byte_first)
@@ -132,7 +132,7 @@ class PcfProperties(UserDict[str, str | int], PcfTable):
         stream.seek(4, SEEK_CUR)  # strings_size
         strings_start = stream.tell()
 
-        properties = PcfProperties(table_format=table_format)
+        properties = cls(table_format=table_format)
         for key_offset, is_string_prop, value in prop_infos:
             stream.seek(strings_start + key_offset)
             key = stream.read_string()
@@ -195,10 +195,13 @@ class PcfProperties(UserDict[str, str | int], PcfTable):
     def __repr__(self) -> str:
         return object.__repr__(self)
 
-    def __copy__(self) -> PcfProperties:
-        return PcfProperties(self.data, self.table_format)
+    def __copy__(self) -> Self:
+        return cast(type[Self], type(self))(
+            self.data,
+            self.table_format,
+        )
 
-    def __deepcopy__(self, memo: dict[int, Any]) -> PcfProperties:
+    def __deepcopy__(self, memo: dict[int, Any]) -> Self:
         return copy(self)
 
     def __eq__(self, other: object) -> bool:
@@ -452,8 +455,8 @@ class PcfProperties(UserDict[str, str | int], PcfTable):
         table_size = stream.tell() - table_offset
         return table_size
 
-    def copy(self) -> PcfProperties:
+    def copy(self) -> Self:
         return copy(self)
 
-    def deepcopy(self) -> PcfProperties:
+    def deepcopy(self) -> Self:
         return deepcopy(self)

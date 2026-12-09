@@ -4,7 +4,7 @@ from collections import UserList
 from collections.abc import Iterable
 from copy import copy, deepcopy
 from io import SEEK_CUR
-from typing import Any, TYPE_CHECKING
+from typing import Any, Self, cast, TYPE_CHECKING
 
 from pcffont.format import PcfTableFormat, GLYPH_PAD_OPTIONS
 from pcffont.header import PcfHeader
@@ -27,8 +27,8 @@ def _swap_bytes(data: bytearray, scan_unit: int) -> None:
 
 
 class PcfBitmaps(UserList[list[list[int]]], PcfTable):
-    @staticmethod
-    def parse(stream: Stream, header: PcfHeader, font: PcfFont) -> PcfBitmaps:
+    @classmethod
+    def parse(cls, stream: Stream, header: PcfHeader, font: PcfFont) -> Self:
         table_format = header.read_and_check_table_format(stream)
 
         glyph_count = stream.read_uint32(table_format.ms_byte_first)
@@ -36,7 +36,7 @@ class PcfBitmaps(UserList[list[list[int]]], PcfTable):
         stream.seek(16, SEEK_CUR)  # bitmaps_size_configs
         bitmaps_start = stream.tell()
 
-        bitmaps = PcfBitmaps(table_format=table_format)
+        bitmaps = cls(table_format=table_format)
         for bitmap_offset, metric in zip(bitmap_offsets, font.metrics, strict=True):
             bitmap_row_size = (metric.width + table_format.glyph_pad * 8 - 1) // (table_format.glyph_pad * 8) * table_format.glyph_pad
 
@@ -72,11 +72,14 @@ class PcfBitmaps(UserList[list[list[int]]], PcfTable):
     def __repr__(self) -> str:
         return object.__repr__(self)
 
-    def __copy__(self) -> PcfBitmaps:
-        return PcfBitmaps(self, self.table_format)
+    def __copy__(self) -> Self:
+        return cast(type[Self], type(self))(
+            self,
+            self.table_format,
+        )
 
-    def __deepcopy__(self, memo: dict[int, Any]) -> PcfBitmaps:
-        return PcfBitmaps(
+    def __deepcopy__(self, memo: dict[int, Any]) -> Self:
+        return cast(type[Self], type(self))(
             ([bitmap_row.copy() for bitmap_row in bitmap] for bitmap in self),
             self.table_format,
         )
@@ -134,8 +137,8 @@ class PcfBitmaps(UserList[list[list[int]]], PcfTable):
         table_size = stream.tell() - table_offset
         return table_size
 
-    def copy(self) -> PcfBitmaps:
+    def copy(self) -> Self:
         return copy(self)
 
-    def deepcopy(self) -> PcfBitmaps:
+    def deepcopy(self) -> Self:
         return deepcopy(self)

@@ -3,7 +3,7 @@ from __future__ import annotations
 from collections import UserDict
 from collections.abc import Mapping
 from copy import copy, deepcopy
-from typing import Any, Final, TYPE_CHECKING
+from typing import Any, Final, Self, cast, TYPE_CHECKING
 
 from pcffont.error import PcfParseError
 from pcffont.format import PcfTableFormat
@@ -21,8 +21,8 @@ class PcfBdfEncodings(UserDict[int, int], PcfTable):
     NO_ENCODING: Final = _UINT16_MAX_VALUE
     NO_GLYPH_INDEX: Final = _UINT16_MAX_VALUE
 
-    @staticmethod
-    def parse(stream: Stream, header: PcfHeader, font: PcfFont) -> PcfBdfEncodings:
+    @classmethod
+    def parse(cls, stream: Stream, header: PcfHeader, font: PcfFont) -> Self:
         table_format = header.read_and_check_table_format(stream)
 
         min_byte_2 = stream.read_uint16(table_format.ms_byte_first)
@@ -39,7 +39,7 @@ class PcfBdfEncodings(UserDict[int, int], PcfTable):
         glyph_count = (max_byte_2 - min_byte_2 + 1) * (max_byte_1 - min_byte_1 + 1)
         glyph_indices = stream.read_uint16_list(glyph_count, table_format.ms_byte_first)
 
-        encodings = PcfBdfEncodings(
+        encodings = cls(
             table_format=table_format,
             default_char=default_char,
         )
@@ -90,14 +90,14 @@ class PcfBdfEncodings(UserDict[int, int], PcfTable):
     def __repr__(self) -> str:
         return object.__repr__(self)
 
-    def __copy__(self) -> PcfBdfEncodings:
-        return PcfBdfEncodings(
+    def __copy__(self) -> Self:
+        return cast(type[Self], type(self))(
             self.data,
             self.table_format,
             self.default_char,
         )
 
-    def __deepcopy__(self, memo: dict[int, Any]) -> PcfBdfEncodings:
+    def __deepcopy__(self, memo: dict[int, Any]) -> Self:
         return copy(self)
 
     def __eq__(self, other: object) -> bool:
@@ -148,8 +148,8 @@ class PcfBdfEncodings(UserDict[int, int], PcfTable):
         table_size = stream.tell() - table_offset
         return table_size
 
-    def copy(self) -> PcfBdfEncodings:
+    def copy(self) -> Self:
         return copy(self)
 
-    def deepcopy(self) -> PcfBdfEncodings:
+    def deepcopy(self) -> Self:
         return deepcopy(self)
