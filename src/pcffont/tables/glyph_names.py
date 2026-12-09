@@ -4,7 +4,7 @@ from collections import UserList
 from collections.abc import Iterable
 from copy import copy, deepcopy
 from io import SEEK_CUR
-from typing import Any, TYPE_CHECKING
+from typing import Any, Self, cast, TYPE_CHECKING
 
 from pcffont.format import PcfTableFormat
 from pcffont.header import PcfHeader
@@ -16,8 +16,8 @@ if TYPE_CHECKING:
 
 
 class PcfGlyphNames(UserList[str], PcfTable):
-    @staticmethod
-    def parse(stream: Stream, header: PcfHeader, font: PcfFont) -> PcfGlyphNames:
+    @classmethod
+    def parse(cls, stream: Stream, header: PcfHeader, font: PcfFont) -> Self:
         table_format = header.read_and_check_table_format(stream)
 
         glyph_count = stream.read_uint32(table_format.ms_byte_first)
@@ -25,7 +25,7 @@ class PcfGlyphNames(UserList[str], PcfTable):
         stream.seek(4, SEEK_CUR)  # strings_size
         strings_start = stream.tell()
 
-        names = PcfGlyphNames(table_format=table_format)
+        names = cls(table_format=table_format)
         for name_offset in name_offsets:
             stream.seek(strings_start + name_offset)
             name = stream.read_string()
@@ -45,10 +45,13 @@ class PcfGlyphNames(UserList[str], PcfTable):
     def __repr__(self) -> str:
         return object.__repr__(self)
 
-    def __copy__(self) -> PcfGlyphNames:
-        return PcfGlyphNames(self.data, self.table_format)
+    def __copy__(self) -> Self:
+        return cast(type[Self], type(self))(
+            self.data,
+            self.table_format,
+        )
 
-    def __deepcopy__(self, memo: dict[int, Any]) -> PcfGlyphNames:
+    def __deepcopy__(self, memo: dict[int, Any]) -> Self:
         return copy(self)
 
     def __eq__(self, other: object) -> bool:
@@ -79,8 +82,8 @@ class PcfGlyphNames(UserList[str], PcfTable):
         table_size = stream.tell() - table_offset
         return table_size
 
-    def copy(self) -> PcfGlyphNames:
+    def copy(self) -> Self:
         return copy(self)
 
-    def deepcopy(self) -> PcfGlyphNames:
+    def deepcopy(self) -> Self:
         return deepcopy(self)
