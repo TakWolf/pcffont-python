@@ -37,7 +37,7 @@ class PcfHeader:
         for _ in range(table_count):
             table_type = PcfTableType(stream.read_uint32())
             if table_type in headers:
-                raise PcfParseError(f"duplicate table '{table_type.name}'")
+                raise PcfParseError(f'duplicate table {table_type.name!r}')
             table_format = PcfTableFormat(stream.read_uint32())
             table_size = stream.read_uint32()
             table_offset = stream.read_uint32()
@@ -97,7 +97,7 @@ class PcfHeader:
         stream.seek(self.table_offset)
         value = PcfTableFormat(stream.read_uint32())
         if value != self.table_format:
-            raise PcfParseError(f"inconsistent table format: '{self.table_type.name}'")
+            raise PcfParseError(f'inconsistent table format: {self.table_type.name!r}')
         return self.table_format
 
     def copy(self) -> PcfHeader:

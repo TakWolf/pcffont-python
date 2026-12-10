@@ -395,7 +395,7 @@ class PcfProperties(UserDict[str, str | int], PcfTable):
 
     def update_by_xlfd(self) -> None:
         if self.font is None:
-            raise PcfXlfdError(f"'{_KEY_FONT}' not set")
+            raise PcfXlfdError(f'{_KEY_FONT!r} not set')
         if not self.font.startswith('-'):
             raise PcfXlfdError("must start with '-'")
         if self.font.count('-') != len(_XLFD_KEY_ORDER):
