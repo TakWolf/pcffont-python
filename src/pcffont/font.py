@@ -68,7 +68,7 @@ class PcfFont(UserDict[PcfTableType, PcfTable]):
             return
 
         if not isinstance(item, TABLE_TYPE_REGISTRY[key]):
-            raise TypeError(f"expected type '{TABLE_TYPE_REGISTRY[key].__name__}', got '{type(item).__name__}' instead")
+            raise TypeError(f'expected type {TABLE_TYPE_REGISTRY[key].__name__!r}, got {type(item).__name__!r} instead')
 
         super().__setitem__(key, item)
 
