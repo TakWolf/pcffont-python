@@ -7,7 +7,7 @@ from pcffont import PcfTableFormat, PcfProperties
 from pcffont.error import PcfXlfdError
 
 
-def test_properties_1() -> None:
+def test_initialize_properties() -> None:
     properties = PcfProperties({
         'PARAM_1': 1,
         'param_2': '2',
@@ -19,7 +19,7 @@ def test_properties_1() -> None:
     assert properties['PARAM_2'] == '2'
 
 
-def test_properties_2() -> None:
+def test_xlfd_properties() -> None:
     properties = PcfProperties()
 
     properties.foundry = 'TakWolf Studio'
@@ -83,7 +83,7 @@ def test_properties_2() -> None:
     assert properties.font == '-TakWolf Studio-Demo Pixel-Medium-R-Normal-Sans Serif-16-160-75-240-M-85-ISO8859-1'
 
 
-def test_properties_3() -> None:
+def test_update_by_xlfd_with_negative_average_width() -> None:
     properties = PcfProperties()
 
     properties.font = '-Bitstream-Charter-Medium-R-Normal--12-120-75-75-P-~68-ISO8859-1'
@@ -104,7 +104,7 @@ def test_properties_3() -> None:
     assert properties.charset_encoding == '1'
 
 
-def test_properties_4() -> None:
+def test_update_by_xlfd_with_empty_fields() -> None:
     properties = PcfProperties()
 
     properties.font = '--------------'
@@ -125,7 +125,7 @@ def test_properties_4() -> None:
     assert properties.charset_encoding is None
 
 
-def test_properties_5() -> None:
+def test_update_by_xlfd_rejects_missing_leading_hyphen() -> None:
     properties = PcfProperties()
 
     properties.font = 'Bitstream-Charter-Medium-R-Normal--12-120-75-75-P-68-ISO8859-1'
@@ -133,7 +133,7 @@ def test_properties_5() -> None:
         properties.update_by_xlfd()
 
 
-def test_properties_6() -> None:
+def test_update_by_xlfd_rejects_invalid_field_count() -> None:
     properties = PcfProperties()
 
     properties.font = '-Bitstream-Charter-Medium-R-Normal--12-120-75-75-P-68-ISO8859-1-'
@@ -141,7 +141,7 @@ def test_properties_6() -> None:
         properties.update_by_xlfd()
 
 
-def test_properties_7() -> None:
+def test_metric_properties() -> None:
     properties = PcfProperties()
 
     properties.x_height = 5
@@ -163,7 +163,7 @@ def test_properties_7() -> None:
     assert len(properties) == 4
 
 
-def test_properties_8() -> None:
+def test_metadata_properties() -> None:
     properties = PcfProperties()
 
     properties.font_version = '1.0.0'
@@ -181,7 +181,7 @@ def test_properties_8() -> None:
     assert len(properties) == 3
 
 
-def test_properties_9() -> None:
+def test_case_insensitive_keys() -> None:
     properties = PcfProperties()
 
     properties['abc'] = 'abc'
@@ -189,21 +189,21 @@ def test_properties_9() -> None:
     assert properties['abc'] == 'abc'
 
 
-def test_properties_10() -> None:
+def test_reject_invalid_key() -> None:
     properties = PcfProperties()
 
     with pytest.raises(ValueError, match=re.escape('key contain illegal characters')):
         properties['abc-def'] = 'abcdef'
 
 
-def test_properties_11() -> None:
+def test_set_none_value() -> None:
     properties = PcfProperties()
 
     properties['NONE_PARAM'] = None
     assert 'NONE_PARAM' not in properties
 
 
-def test_properties_12() -> None:
+def test_reject_invalid_value_types() -> None:
     properties = PcfProperties()
 
     with pytest.raises(TypeError, match=re.escape("value of 'FOUNDRY' must be 'str'")):

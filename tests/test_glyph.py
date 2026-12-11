@@ -18,7 +18,7 @@ def test_glyph() -> None:
     assert glyph.offset == (3, 4)
 
 
-def test_create_metric_1() -> None:
+def test_create_metrics_from_bitmap_matching_glyph_dimensions() -> None:
     glyph = PcfGlyph(
         name='_',
         encodings={0},
@@ -55,7 +55,7 @@ def test_create_metric_1() -> None:
     )
 
 
-def test_create_metric_2() -> None:
+def test_create_metrics_from_bitmap_smaller_than_glyph_dimensions() -> None:
     glyph = PcfGlyph(
         name='_',
         encodings={0},

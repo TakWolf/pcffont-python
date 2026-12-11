@@ -3,7 +3,7 @@ from copy import copy, deepcopy
 from pcffont import PcfTableFormat, PcfMetric, PcfAccelerators
 
 
-def test_recalculate_flags_1() -> None:
+def test_recalculate_flags_for_default_metrics() -> None:
     accelerators = PcfAccelerators(
         no_overlap=True,
         constant_metrics=True,
@@ -19,7 +19,7 @@ def test_recalculate_flags_1() -> None:
     assert accelerators.ink_inside
 
 
-def test_recalculate_flags_2() -> None:
+def test_recalculate_flags_marks_overlap_above_minimum_bearing() -> None:
     accelerators = PcfAccelerators(
         max_overlap=5,
         min_bounds=PcfMetric(left_side_bearing=-2),
@@ -29,7 +29,7 @@ def test_recalculate_flags_2() -> None:
     assert not accelerators.no_overlap
 
 
-def test_recalculate_flags_3() -> None:
+def test_recalculate_flags_marks_no_overlap_for_negative_overlap() -> None:
     accelerators = PcfAccelerators(
         max_overlap=-1,
         min_bounds=PcfMetric(),
@@ -39,7 +39,7 @@ def test_recalculate_flags_3() -> None:
     assert accelerators.no_overlap
 
 
-def test_recalculate_flags_4() -> None:
+def test_recalculate_flags_marks_equal_bounds_as_constant_metrics() -> None:
     accelerators = PcfAccelerators(
         font_ascent=12,
         font_descent=4,
@@ -64,7 +64,7 @@ def test_recalculate_flags_4() -> None:
     assert accelerators.constant_width
 
 
-def test_recalculate_flags_5() -> None:
+def test_recalculate_flags_marks_full_cell_bounds_as_terminal_font() -> None:
     accelerators = PcfAccelerators(
         font_ascent=8,
         font_descent=2,
@@ -87,7 +87,7 @@ def test_recalculate_flags_5() -> None:
     assert accelerators.constant_width
 
 
-def test_recalculate_flags_6() -> None:
+def test_recalculate_flags_clears_constant_width_for_unequal_widths() -> None:
     accelerators = PcfAccelerators(
         min_bounds=PcfMetric(character_width=5),
         max_bounds=PcfMetric(character_width=7),
@@ -96,7 +96,7 @@ def test_recalculate_flags_6() -> None:
     assert not accelerators.constant_width
 
 
-def test_recalculate_flags_7() -> None:
+def test_recalculate_flags_sets_constant_width_for_equal_widths() -> None:
     accelerators = PcfAccelerators(
         min_bounds=PcfMetric(character_width=5),
         max_bounds=PcfMetric(character_width=5),
@@ -105,7 +105,7 @@ def test_recalculate_flags_7() -> None:
     assert accelerators.constant_width
 
 
-def test_recalculate_flags_8() -> None:
+def test_recalculate_flags_marks_ink_inside_font_bounds() -> None:
     accelerators = PcfAccelerators(
         font_ascent=12,
         font_descent=5,
@@ -122,7 +122,7 @@ def test_recalculate_flags_8() -> None:
     assert accelerators.ink_inside
 
 
-def test_recalculate_flags_9() -> None:
+def test_recalculate_flags_marks_ink_outside_for_positive_overlap() -> None:
     accelerators = PcfAccelerators(
         max_overlap=1,
         min_bounds=PcfMetric(),
@@ -132,7 +132,7 @@ def test_recalculate_flags_9() -> None:
     assert not accelerators.ink_inside
 
 
-def test_recalculate_flags_10() -> None:
+def test_recalculate_flags_marks_ink_outside_for_excess_ascent() -> None:
     accelerators = PcfAccelerators(
         font_ascent=10,
         font_descent=5,
@@ -143,7 +143,7 @@ def test_recalculate_flags_10() -> None:
     assert not accelerators.ink_inside
 
 
-def test_recalculate_flags_11() -> None:
+def test_recalculate_flags_marks_ink_outside_for_excess_descent() -> None:
     accelerators = PcfAccelerators(
         font_ascent=10,
         font_descent=5,
@@ -160,7 +160,7 @@ def test_recalculate_flags_11() -> None:
     assert not accelerators.ink_inside
 
 
-def test_recalculate_flags_12() -> None:
+def test_recalculate_flags_marks_ink_outside_for_negative_ascent() -> None:
     accelerators = PcfAccelerators(
         font_ascent=10,
         font_descent=5,
@@ -171,7 +171,7 @@ def test_recalculate_flags_12() -> None:
     assert not accelerators.ink_inside
 
 
-def test_recalculate_flags_13() -> None:
+def test_recalculate_flags_clears_constant_metrics_and_terminal_font_for_unequal_bounds() -> None:
     accelerators = PcfAccelerators(
         constant_metrics=True,
         terminal_font=True,
