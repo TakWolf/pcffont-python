@@ -389,6 +389,8 @@ class PcfProperties(UserDict[str, str | int], PcfTable):
             value = str(self.get(key, ''))
             if key in _XLFD_STR_VALUE_KEYS:
                 _check_xlfd_str_value(key, value)
+            else:
+                value = value.replace('-', '~')
             parts.append('-')
             parts.append(value)
         self.font = ''.join(parts)
@@ -410,7 +412,7 @@ class PcfProperties(UserDict[str, str | int], PcfTable):
                     _check_xlfd_str_value(key, part)
                     value = part
                 else:
-                    value = int(part)
+                    value = int(part.replace('~', '-'))
             self[key] = value
 
     def dump(self, stream: Stream, table_offset: int, font: PcfFont) -> int:
