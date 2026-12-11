@@ -3,7 +3,7 @@ import pytest
 from pcffont import PcfTableFormat
 
 
-def test_value_1() -> None:
+def test_create_default_table_format() -> None:
     table_format = PcfTableFormat.create()
     assert table_format == PcfTableFormat.DEFAULT
     assert not table_format.ms_byte_first
@@ -16,7 +16,7 @@ def test_value_1() -> None:
     assert table_format.scan_unit == 1
 
 
-def test_value_2() -> None:
+def test_create_table_format_with_custom_flags_and_alignment() -> None:
     table_format = PcfTableFormat.create(
         ms_byte_first=True,
         ms_bit_first=True,
